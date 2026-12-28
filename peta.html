@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta & Rute | Jelajah Lampung</title>
+<meta name="description" content="Jelajahi lokasi wisata dan kuliner Lampung melalui peta interaktif dan rekomendasi rute perjalanan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* Page-specific: Map hero */
+.map-hero {
+  background:
+    linear-gradient(105deg, rgba(10, 50, 48, 0.86), rgba(10, 90, 100, 0.5)),
+    url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=80') center 55%/cover;
+  color: #fff;
+  padding: 3.5rem 0;
+  margin-bottom: 2rem;
+}
+
+.map-hero .eyebrow {
+  display: inline-block;
+  color: var(--sun);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.map-hero h1 {
+  color: #fff;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 1.15;
+  margin: 0 0 0.85rem;
+  max-width: 18ch;
+}
+
+.map-hero p {
+  max-width: 52ch;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.map-intro {
+  margin-bottom: 1.5rem;
+}
+
+.map-intro h2 {
+  margin-bottom: 0.4rem;
+}
+
+.map-intro p {
+  color: var(--muted);
+  max-width: 62ch;
+  margin: 0;
+}
+
+/* Ensure map SVG fills the box cleanly */
+.mapbox > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mapbox > svg > path:first-child {
+  fill: #D0E4D6;
+  stroke: #3D6B52;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+
+.mapbox > svg text {
+  fill: #3D6B52;
+  font-size: 4.5px;
+  font-family: var(--disp);
+}
+
+@media (max-width: 600px) {
+  .map-hero {
+    padding: 2.5rem 0;
+  }
+  .map-hero h1 {
+    font-size: clamp(1.8rem, 7vw, 2.4rem);
+  }
+}
+</style>
+</head>
+<body data-page="peta">
+<a class="skip" href="#main">Lewati ke konten</a>
+<header class="top" id="top"></header>
+
+<section class="map-hero" aria-label="Pengantar peta">
+  <div class="wrap">
+    <span class="eyebrow">Jelajah Lampung · Peta Perjalanan</span>
+    <h1>Temukan tempat, rencanakan perjalanan</h1>
+    <p>Kenali berbagai destinasi wisata dan kuliner Lampung. Pilih tempat yang ingin kamu kunjungi, susun rute, dan simpan rencana jelajahmu.</p>
+  </div>
+</section>
+
+<main id="main">
+<div class="wrap">
+  <section class="map-intro" id="map-top">
+    <h2>Jelajahi Lampung lebih mudah</h2>
+    <p>Gunakan peta interaktif untuk mengenali lokasi tujuan. Klik titik yang tersedia untuk melihat informasi tempat, lalu tambahkan destinasi pilihanmu ke dalam rencana perjalanan.</p>
+  </section>
+
+  <section class="mapgrid" aria-label="Peta dan rencana perjalanan">
+    <div class="mapbox">
+      <svg viewBox="0 0 100 110" role="img" aria-label="Peta skematis wilayah Lampung">
+        <path d="M30 8L58 5L82 14L92 36L90 58L80 74L84 88L70 92L62 82L52 90L40 82L28 70L12 58L8 40L18 24Z"
+              fill="#dce9df" stroke="#315d40" stroke-width=".8" stroke-linejoin="round"/>
+        <path d="M20 30l8 2M30 44l6 4M60 30l4 6M70 56l6 2M50 62l5 3"
+              stroke="#b5cdb9" stroke-width="1" stroke-linecap="round"/>
+        <text x="46" y="50" font-size="4" fill="#315d40" font-family="serif" text-anchor="middle">Lampung</text>
+        <g id="route"></g>
+      </svg>
+      <div id="pins"></div>
+    </div>
+
+    <div>
+      <div class="panel" id="info">
+        <h2>Informasi destinasi</h2>
+        <p>Pilih salah satu titik pada peta untuk melihat informasi tempat.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Rencana perjalanan saya</h2>
+        <p style="color:var(--muted);font-size:0.95rem;margin:0 0 0.75rem">Tempat yang kamu pilih akan ditampilkan di sini.</p>
+        <ul class="plan" id="plan"></ul>
+        <p style="margin:1rem 0 0">
+          <button class="btn alt" id="clear" type="button">Kosongkan rencana</button>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Inspirasi rute perjalanan</h2>
+    <div class="rutes" id="rutes"></div>
+  </section>
+</div>
+</main>
+
+<footer id="foot"></footer>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
