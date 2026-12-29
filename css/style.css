@@ -387,34 +387,6 @@ textarea:focus {
 .mast {
   padding: 2.25rem 0 0;
 }
-.mast h1::before {
-  content: "JELAJAH • RASA • CERITA";
-  display: block;
-  margin-bottom: 0.8rem;
-  color: var(--coral);
-  font: 700 0.72rem/1 var(--body);
-  letter-spacing: 0.16em;
-}
-body[data-page="home"] {
-  background-color: #FFF8EC;
-}
-
-body[data-page="home"] .mast .line {
-  border-top-color: #E5B85C;
-  border-bottom-color: #E9D8B8;
-}
-
-body[data-page="home"] .side h2 {
-  border-bottom-color: var(--coral);
-}
-
-body[data-page="home"] .sec > h2 {
-  border-top-color: var(--sea);
-}
-
-body[data-page="home"] .sec > h2 a {
-  color: var(--coral-dark);
-}
 
 .mast h1 {
   font-size: clamp(2.8rem, 8vw, 5.6rem);
@@ -492,8 +464,7 @@ body[data-page="home"] .sec > h2 a {
 }
 
 .lead .art {
-  aspect-ratio: 16 / 9;
-  max-height: 390px;
+  aspect-ratio: 16 / 10;
   border-radius: var(--r-xl);
 }
 
@@ -1213,13 +1184,4 @@ footer a:hover {
   .story .txt {
     padding: 1rem 1rem 1.15rem;
   }
-}
-
-/* Beranda: kartu mengikuti isi agar ruang kosong tidak tampak seperti panel */
-body[data-page="home"] .stories {
-  align-items: start;
-}
-.story.big .art {
-  aspect-ratio: 16 / 9;
-  max-height: 360px;
 }
