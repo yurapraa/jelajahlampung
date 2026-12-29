@@ -50,7 +50,7 @@ const NAV = [['index.html', 'Beranda', 'home'], ['wisata.html', 'Wisata', 'wisat
 function layout() {
   const cur = document.body.dataset.page;
   $('#top').innerHTML = `<div class="wrap"><a class="brand" href="index.html">Jelajah Lampung</a><nav id="nav" aria-label="Navigasi utama">${NAV.map(([h, t, k]) => `<a href="${h}" ${k === cur ? 'aria-current="page"' : ''}>${t}${k === 'peta' ? '<span class="badge" hidden>0</span>' : ''}</a>`).join('')}</nav><button id="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>`;
-  $('#foot').innerHTML = `<div class="wrap"><p>Jelajah Lampung &copy; 2026. Proyek Desain Web: konten dan gambar bersifat simulasi. Cek informasi terbaru ke pengelola sebelum berkunjung.</p></div>`;
+  $('#foot').innerHTML = `<div class="wrap"><p>Jelajah Lampung &copy; 2026 · Proyek Web Desain Kelompok 4. Sebagian data dan foto disiapkan untuk proyek ini; cek informasi kunjungan kepada pengelola sebelum berangkat.</p></div>`;
   document.body.insertAdjacentHTML('beforeend', '<div id="toast" role="status" aria-live="polite"></div>');
   $('#burger').onclick = e => { const o = $('#nav').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o); };
 }
@@ -122,7 +122,7 @@ const pages = {
       if (!/^\S+@\S+\.\S+$/.test(f.email.value.trim())) er.email = 'Tulis alamat email yang valid, contoh: nama@email.com.';
       if (f.pesan.value.trim().length < 15) er.pesan = 'Ceritakan sedikit lebih panjang, minimal 15 karakter.';
       ['nama', 'email', 'pesan'].forEach(k => $('#e-' + k).textContent = er[k] || '');
-      if (Object.keys(er).length) return; f.reset(); toast('Terima kasih, usulanmu sudah kami catat.'); };
+      if (Object.keys(er).length) return; f.reset(); toast('Terima kasih! Formulir lolos validasi. Pengiriman usulan masih simulasi.'); };
   }
 };
 layout(); sync();

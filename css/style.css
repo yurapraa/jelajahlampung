@@ -1532,3 +1532,8 @@ body[data-page="tentang"] .about-hero .eyebrow,
 body[data-page="wisata"] .wisata-hero .eyebrow {
   color: #39745a;
 }
+/* Hilangkan garis panjang sebelum panduan Tentang */
+body[data-page="tentang"] .about-path {
+  border-top: 0;
+  padding-top: 0;
+}
