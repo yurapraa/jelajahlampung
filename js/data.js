@@ -35,7 +35,7 @@ const WISATA = [
   isi:['Danau Ranau terbentuk dari aktivitas vulkanik dan berada di kaki Gunung Seminung. Udaranya sejuk, tempat yang pas untuk menepi dari panasnya kota.','Tepi danau diisi warung ikan dan penginapan sederhana. Sore hari, permukaan airnya berubah jadi cermin besar yang membuat orang betah duduk lama.'],
   kutip:'Tidak ada agenda di sini selain duduk dan menatap air.',
   fakta:{Daerah:'Lampung Barat','Cocok untuk':'Bersantai, fotografi','Waktu terbaik':'Pagi dan sore','Perlu dibawa':'Jaket'},
-  tips:['Udara dingin di malam hari, bawa jaket.','Coba ikan danau di warung tepi air.','Jalan menuju lokasi berkelok, atur waktu istirahat.']}
+  tips:['Udara dingin di malam hari, bawa jaket.','Coba ikan danau di warung tepi air.','Jalan menuju lokasi berkelok, atur waktu istirahat.']},
  {id:'putri-malu',foto:'',nama:'Air Terjun Putri Malu',daerah:'Way Kanan',kategori:'Air Terjun',scene:'air-terjun',pal:['#D9EEF0','#ECF2DB','#FFE9A5','#4E7D62','#31523C'],x:35,y:27,
   ringkas:'Air terjun tinggi di Hutan Register 24, Kecamatan Banjit, Way Kanan.',
   isi:['Air Terjun Putri Malu berada di Kampung Juku Batu, Kecamatan Banjit, Kabupaten Way Kanan. Suasana hutan dan perbukitan menjadi bagian dari perjalanan menuju air terjun.','Bentuk aliran airnya yang melengkung menjadi asal nama Putri Malu. Akses menuju lokasi melewati jalur perbukitan dan setapak, jadi cek kondisi serta arahan pengelola sebelum berangkat.'],
