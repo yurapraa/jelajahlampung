@@ -1462,3 +1462,19 @@ body[data-page="tentang"] .about-story {
 body[data-page="tentang"] .about-story p {
   max-width: none;
 }
+/* Tentang: gunakan lebar halaman untuk bagian cerita */
+body[data-page="tentang"] .about-content {
+  width: min(1450px, calc(100% - 2.5rem));
+  max-width: 1450px;
+}
+
+body[data-page="tentang"] .about-story,
+body[data-page="tentang"] .about-story p {
+  width: 100%;
+  max-width: none;
+}
+
+body[data-page="tentang"] .about-form {
+  width: 100%;
+  max-width: 850px;
+}
