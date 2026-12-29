@@ -3,29 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tentang & Kontak | Jelajah Lampung</title>
-<meta name="description" content="Tentang Jelajah Lampung dan cara mengirim usulan.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Tentang | Jelajah Lampung</title>
+<meta name="description" content="Cerita tentang Jelajah Lampung dan cara mengusulkan tempat wisata atau kuliner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="tentang" >
+<body data-page="tentang">
 <a class="skip" href="#main">Lewati ke konten</a>
 <header class="top" id="top"></header>
+
 <main id="main">
-<div class="wrap"><div class="page-h"><h1>Tentang kami</h1></div>
- <div class="two"><div><p style="font-size:1.25rem">Jelajah Lampung merupakan portal informasi wisata dan kuliner daerah yang hadir untuk memperkenalkan berbagai potensi pariwisata di Provinsi Lampung. khususnya, Lampung Timur, Pesawaran, Tanggamus, Pesisir Barat, Selat Sunda, Lampung Barat, dan Indonesia pada umumnya.
-Melalui website ini, kami ingin membantu masyarakat dan wisatawan menemukan referensi perjalanan, mengenal kekayaan daerah, serta menikmati berbagai pengalaman menarik di Lampung.</p>
-  <p>khususnya, Lampung Timur, Pesawaran, Tanggamus, Pesisir Barat, Selat Sunda, Lampung Barat, dan Indonesia pada umumnya.Melalui website ini, kami ingin membantu masyarakat dan wisatawan menemukan referensi perjalanan, mengenal kekayaan daerah, serta menikmati berbagai pengalaman menarik di Lampung</p>
-  <p><b>Kontak</b><br>Email: jelajahlampung@Gmail.com<br>Instagram: @jelajah_lampung</p></div>
-  <form id="form" class="panel" novalidate><h2>Usulkan tempat atau makanan</h2>
-   <div class="field"><label for="nama">Nama</label><input id="nama" name="nama" autocomplete="name"><p class="err" id="e-nama" role="alert"></p></div>
-   <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"><p class="err" id="e-email" role="alert"></p></div>
-   <div class="field"><label for="jenis">Jenis Usulan</label><select id="jenis"><option>Tempat wisata</option><option>Kuliner</option></select></div>
-   <div class="field"><label for="pesan">Ceritakan</label><textarea id="pesan" name="pesan" rows="4"></textarea><p class="err" id="e-pesan" role="alert"></p></div>
- <button class="btn" type="submit">Kirim Usulan</button></form></div></div>
+  <div class="wrap about-page">
+    <header class="page-h">
+      <p class="eyebrow">CERITA DI BALIK PERJALANAN</p>
+      <h1>Tentang Jelajah Lampung</h1>
+    </header>
+
+    <section class="about-intro" aria-label="Tentang Jelajah Lampung">
+      <p class="about-lead">
+        Jelajah Lampung adalah panduan untuk mengenal tempat wisata, kuliner,
+        dan cerita dari berbagai sudut Provinsi Lampung. Kami ingin membantu
+        warga dan pengunjung menemukan ide perjalanan dengan informasi yang
+        mudah dibaca.
+      </p>
+
+      <figure class="about-photo">
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Pulau_pahawang.jpg"
+          alt="Pemandangan Pulau Pahawang di Kabupaten Pesawaran"
+          loading="lazy">
+        <figcaption>Pulau Pahawang, Pesawaran — salah satu tujuan wisata bahari Lampung. Foto: Wikimedia Commons.</figcaption>
+      </figure>
+
+      <div class="about-story">
+        <h2>Setiap tempat punya ceritanya</h2>
+        <p>
+          Dari pesisir Pesawaran sampai suasana sejuk Lampung Barat, setiap
+          perjalanan menawarkan pengalaman yang berbeda. Lewat halaman wisata,
+          kuliner, dan peta, kami merangkum pilihan tempat serta ide rute untuk
+          membantu pengunjung merencanakan perjalanan.
+        </p>
+        <p>
+          Informasi di website ini merupakan bahan pengenalan. Sebelum
+          berkunjung, pastikan kembali kondisi perjalanan dan aturan di lokasi.
+        </p>
+      </div>
+
+      <blockquote class="about-quote">
+        Temukan tempat baru, rasakan cita rasa khas daerah, dan kenali cerita
+        Lampung dari dekat.
+      </blockquote>
+
+      <section class="about-contact">
+        <h2>Hubungi kami</h2>
+        <p><strong>Email:</strong> <a href="mailto:jelajahlampung@gmail.com">jelajahlampung@gmail.com</a></p>
+        <p><strong>Instagram:</strong> <a href="https://instagram.com/jelajah_lampung">@jelajah_lampung</a></p>
+      </section>
+    </section>
+
+    <form id="form" class="panel about-form" novalidate>
+      <h2>Usulkan tempat atau makanan</h2>
+      <p class="about-form-intro">Punya rekomendasi untuk ditambahkan? Ceritakan kepada kami.</p>
+
+      <div class="field">
+        <label for="nama">Nama</label>
+        <input id="nama" name="nama" autocomplete="name">
+        <p class="err" id="e-nama" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email">
+        <p class="err" id="e-email" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="jenis">Jenis usulan</label>
+        <select id="jenis" name="jenis">
+          <option>Tempat wisata</option>
+          <option>Kuliner</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="pesan">Ceritakan</label>
+        <textarea id="pesan" name="pesan" rows="4"></textarea>
+        <p class="err" id="e-pesan" role="alert"></p>
+      </div>
+
+      <button class="btn" type="submit">Kirim usulan</button>
+    </form>
+  </div>
 </main>
-   <p>"Temukan tempat baru, rasakan cita rasa khas daerah, dan kenali lebih dekat keindahan Lampung. Karena setiap sudut Lampung memiliki cerita dan pengalaman yang menarik untuk dijelajahi." <code></code></p>
 
 <footer id="foot"></footer>
 <script src="js/data.js"></script>
