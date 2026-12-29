@@ -79,7 +79,7 @@ WISATA.forEach(i=>i.tipe='wisata');KULINER.forEach(i=>i.tipe='kuliner');
 const RUTE=[
  {id:'teluk',judul:'Akhir pekan di teluk',durasi:'2 hari 1 malam',ids:['pahawang','kiluan'],langkah:[['Hari 1, pagi','Menyeberang ke Pahawang, snorkeling, lalu menginap di homestay.'],['Hari 1, malam','Makan seruit dan kopi robusta di rumah makan setempat.'],['Hari 2, subuh','Pindah ke Kiluan dan berlayar mencari lumba-lumba.']]},
  {id:'satwa',judul:'Sehari bersama gajah',durasi:'1 hari',ids:['way-kambas','seruit'],langkah:[['Pagi','Masuk Way Kambas dan lihat latihan gajah.'],['Siang','Makan siang dengan seruit atau gulai taboh.'],['Sore','Pulang dengan membawa keripik pisang.']]},
- {id:'barat',judul:'Dari danau ke ombak',durasi:'3 hari 2 malam',ids:['ranau','tanjung-setia','kopi-robusta'],langkah:[['Hari 1','Tiba di Danau Ranau, santai di tepi air sampai sore.'],['Hari 2','Turun ke pesisir dan menuju Tanjung Setia.'],['Hari 3','Belajar selancar atau menunggu matahari terbenam.']]}
+ {id:'barat',judul:'Dari danau ke ombak',durasi:'3 hari 2 malam',ids:['ranau','tanjung-setia','kopi-robusta'],langkah:[['Hari 1','Tiba di Danau Ranau, santai di tepi air sampai sore.'],['Hari 2','Turun ke pesisir dan menuju Tanjung Setia.'],['Hari 3','Belajar selancar atau menunggu matahari terbenam.']]},
  {id:'putri-malu',judul:'Sehari di Air Terjun Putri Malu',durasi:'1 hari',ids:['putri-malu'],langkah:[['Pagi','Berangkat menuju Kampung Juku Batu, Kecamatan Banjit.'],['Siang','Nikmati suasana air terjun dan ikuti arahan pengelola.'],['Sore','Mulai perjalanan pulang dan jaga kebersihan kawasan.']]},
 ];
 
