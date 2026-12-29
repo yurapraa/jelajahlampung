@@ -395,6 +395,26 @@ textarea:focus {
   font: 700 0.72rem/1 var(--body);
   letter-spacing: 0.16em;
 }
+body[data-page="home"] {
+  background-color: #FFF8EC;
+}
+
+body[data-page="home"] .mast .line {
+  border-top-color: #E5B85C;
+  border-bottom-color: #E9D8B8;
+}
+
+body[data-page="home"] .side h2 {
+  border-bottom-color: var(--coral);
+}
+
+body[data-page="home"] .sec > h2 {
+  border-top-color: var(--sea);
+}
+
+body[data-page="home"] .sec > h2 a {
+  color: var(--coral-dark);
+}
 
 .mast h1 {
   font-size: clamp(2.8rem, 8vw, 5.6rem);
