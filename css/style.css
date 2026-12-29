@@ -1604,3 +1604,62 @@ body.leaflet-active #leaflet-map {
 .popup-destinasi h3 { margin: 0 0 .25rem; }
 .popup-destinasi p { margin: 0 0 .5rem; color: #63736b; }
 @media (max-width: 600px) { .mapbox { height: 58vh; min-height: 380px; } }
+/* Tata letak peta lebar dengan tepian organik */
+.mapgrid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  width: 100%;
+}
+.mapgrid > * { min-width: 0; }
+.mapbox {
+  width: 100%;
+  height: min(76vh, 760px);
+  min-height: 500px;
+  aspect-ratio: auto;
+  border-radius: 22% 14% 31% 18% / 15% 24% 13% 28%;
+  overflow: hidden;
+}
+.mapgrid > div:nth-child(2) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+.mapgrid > div:nth-child(2) .panel { min-width: 0; margin: 0; }
+.mapbox .map-legend { z-index: 500; }
+@media (max-width: 760px) {
+  .mapbox { height: 62vh; min-height: 390px; border-radius: 18% 12% 23% 15% / 12% 18% 12% 20%; }
+  .mapgrid > div:nth-child(2) { grid-template-columns: 1fr; }
+}
+/* Siluet Lampung dengan peta interaktif */
+.mapgrid {
+  grid-template-columns: minmax(0, 1.12fr) minmax(280px, .88fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.mapgrid > * { min-width: 0; }
+.mapbox {
+  width: 100%;
+  height: min(68vh, 620px);
+  min-height: 420px;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(
+    30% 7%, 58% 5%, 82% 13%, 92% 33%, 90% 53%, 80% 67%,
+    84% 80%, 70% 84%, 62% 75%, 52% 82%, 40% 75%, 28% 64%,
+    12% 53%, 8% 36%, 18% 22%
+  );
+  overflow: hidden;
+  box-shadow: none;
+}
+.mapgrid > div:nth-child(2) {
+  display: block;
+  min-width: 0;
+}
+.mapgrid > div:nth-child(2) .panel { margin-bottom: 1.25rem; }
+.mapbox .map-legend { z-index: 500; }
+@media (max-width: 900px) {
+  .mapgrid { grid-template-columns: minmax(0, 1fr); }
+  .mapbox { height: min(62vh, 560px); min-height: 390px; }
+}
