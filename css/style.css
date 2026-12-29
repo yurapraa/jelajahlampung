@@ -1478,3 +1478,57 @@ body[data-page="tentang"] .about-form {
   width: 100%;
   max-width: 850px;
 }
+/* Tentang: hilangkan garis vertikal pada cerita */
+body[data-page="tentang"] .about-story {
+  border: 0;
+  border-left: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+/* Tentang: pusatkan panduan dan formulir */
+body[data-page="tentang"] .about-path,
+body[data-page="tentang"] .about-form,
+body[data-page="tentang"] .about-contact {
+  width: min(850px, 100%);
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body[data-page="tentang"] .about-path {
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+}
+
+body[data-page="tentang"] .about-form {
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+}
+/* Tema terang alam untuk hero Tentang dan Wisata */
+body[data-page="tentang"] .about-hero {
+  color: #25483b;
+  background-image:
+    linear-gradient(90deg, rgba(247, 246, 232, 0.82), rgba(225, 241, 232, 0.58)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/Danau_Ranau.jpg");
+}
+
+body[data-page="wisata"] .wisata-hero {
+  color: #25483b;
+  background-image:
+    linear-gradient(90deg, rgba(247, 246, 232, 0.82), rgba(225, 241, 232, 0.58)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/TN_Way_Kambas.jpg");
+}
+
+body[data-page="tentang"] .about-hero h1,
+body[data-page="tentang"] .about-hero p:not(.eyebrow),
+body[data-page="wisata"] .wisata-hero h1,
+body[data-page="wisata"] .wisata-hero p:not(.eyebrow) {
+  color: #25483b;
+}
+
+body[data-page="tentang"] .about-hero .eyebrow,
+body[data-page="wisata"] .wisata-hero .eyebrow {
+  color: #39745a;
+}
