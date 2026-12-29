@@ -125,5 +125,99 @@ const pages = {
       if (Object.keys(er).length) return; f.reset(); toast('Terima kasih! Formulir lolos validasi. Pengiriman usulan masih simulasi.'); };
   }
 };
-layout(); sync();
+
+/* Peta jalan dengan foto destinasi */
+const petaSebelumnya = pages.peta;
+pages.peta = function() {
+  if (!window.L || !document.getElementById('leaflet-map')) {
+    petaSebelumnya();
+    return;
+  }
+
+  document.body.classList.add('leaflet-active');
+  const koordinat = {
+    'way-kambas': [-4.92, 105.65],
+    pahawang: [-5.6751, 105.2208],
+    kiluan: [-5.75, 105.08],
+    'tanjung-setia': [-5.3039, 104.0001],
+    'anak-krakatau': [-6.102, 105.423],
+    ranau: [-4.85, 103.93]
+  };
+
+  const lokasi = WISATA.filter(i => koordinat[i.id]);
+  const map = L.map('leaflet-map', {scrollWheelZoom: false});
+  L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors Â· tiles <a href="https://www.openstreetmap.de/">OSM Germany</a>'
+  }).addTo(map);
+
+  const penanda = new Map();
+  let pilihan = null;
+  let garisRute = null;
+
+  lokasi.forEach(i => {
+    const foto = i.foto ? `<img src="${i.foto}" alt="">` : `<span>${i.nama.slice(0, 1)}</span>`;
+    const geserTitik = {pahawang: [-13, -9], kiluan: [13, 9]};
+    const geser = geserTitik[i.id] || [0, 0];
+    const ikon = L.divIcon({
+      className: 'foto-penanda-bungkus',
+      html: `<span class="foto-penanda">${foto}</span>`,
+      iconSize: [54, 54],
+      iconAnchor: [27 + geser[0], 27 + geser[1]]
+    });
+    const titik = L.marker(koordinat[i.id], {icon: ikon}).addTo(map);
+    titik.bindPopup(`<div class="popup-destinasi">${i.foto ? `<img src="${i.foto}" alt="${i.nama}">` : ''}<h3>${i.nama}</h3><p>${i.daerah}</p><a href="detail.html?id=${i.id}">Lihat detail â†’</a></div>`);
+    titik.on('click', () => { pilihan = i.id; tampilkanInfo(); });
+    penanda.set(i.id, titik);
+  });
+
+  if (lokasi.length) map.fitBounds(L.latLngBounds(lokasi.map(i => koordinat[i.id])).pad(0.16));
+
+  const tampilkanInfo = () => {
+    const i = pilihan && byId(pilihan);
+    $('#info').innerHTML = i
+      ? `<div class="art" style="aspect-ratio:16/9;margin-bottom:.8rem">${scene(i)}</div><h2>${i.nama}</h2><p>${i.ringkas}</p><p>${saveBtn(i.id)} &nbsp; <a href="detail.html?id=${i.id}">Baca selengkapnya</a></p>`
+      : '<h2>Pilih tempat</h2><p>Klik foto penanda di peta untuk melihat informasi destinasi.</p>';
+    sync();
+  };
+
+  const perbaruiRencana = () => {
+    const tersimpan = trip();
+    const tujuan = tersimpan.map(byId).filter(i => i && koordinat[i.id]);
+    penanda.forEach((titik, id) => {
+      const el = titik.getElement();
+      if (el) el.classList.toggle('is-saved', tersimpan.includes(id));
+    });
+    if (garisRute) map.removeLayer(garisRute);
+    garisRute = tujuan.length > 1
+      ? L.polyline(tujuan.map(i => koordinat[i.id]), {color:'#e8754b', weight:4, opacity:.85, dashArray:'8 8'}).addTo(map)
+      : null;
+    const semuaTujuan = tersimpan.map(byId).filter(Boolean);
+    $('#plan').innerHTML = semuaTujuan.length
+      ? semuaTujuan.map(i => `<li><span>${i.nama}</span><button class="save" type="button" data-save="${i.id}" aria-pressed="true">Hapus</button></li>`).join('')
+      : '<li>Belum ada tempat. Klik foto destinasi atau pilih rute di bawah.</li>';
+    $$('#plan [data-save]').forEach(b => b.textContent = 'Hapus');
+  };
+
+  document.addEventListener('tripchange', () => {
+    perbaruiRencana();
+    $$('#info [data-save]').forEach(b => {
+      b.textContent = trip().includes(b.dataset.save) ? 'Tersimpan di rencana' : 'Simpan ke rencana';
+    });
+  });
+
+  $('#rutes').innerHTML = RUTE.map(r =>
+    `<article class="rute"><p class="kat">${r.durasi}</p><h3>${r.judul}</h3><ol>${r.langkah.map(([h,t]) => `<li><b>${h}</b>${t}</li>`).join('')}</ol><button type="button" class="btn" data-use="${r.id}">Pakai rute ini</button></article>`
+  ).join('');
+  $('#rutes').onclick = e => {
+    const tombol = e.target.closest('[data-use]');
+    if (!tombol) return;
+    const r = RUTE.find(x => x.id === tombol.dataset.use);
+    setTrip(r.ids);
+    toast(`Rute "${r.judul}" dipakai`);
+  };
+  $('#clear').onclick = () => { setTrip([]); toast('Rencana dikosongkan'); };
+  tampilkanInfo();
+  perbaruiRencana();
+};layout(); sync();
 pages[document.body.dataset.page]?.() || (document.body.dataset.page === 'wisata' || document.body.dataset.page === 'kuliner') && pages.list();
