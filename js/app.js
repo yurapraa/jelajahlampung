@@ -17,6 +17,14 @@ function scene(it, seed = 0) {
     case 'pantai': o = `<circle cx="${120 + r() * 160}" cy="120" r="34" fill="${sun}"/><rect y="170" width="400" height="130" fill="${far}"/>` +
       [0, 1, 2, 3].map(i => `<path d="M0 ${185 + i * 18} q50 -10 100 0 t100 0 t100 0 t100 0" fill="none" stroke="#fff" stroke-opacity="${.55 - i * .12}" stroke-width="3"/>`).join('') +
       `<path d="M0 300V${250 - r() * 10}q120-40 260-20t140-15V300Z" fill="${near}"/>`; break;
+    case 'air-terjun': o =
+      `<circle cx="315" cy="58" r="28" fill="${sun}"/>` +
+      `<path d="M0 205L70 145L125 185L205 112L260 174L325 125L400 165V300H0Z" fill="${far}"/>` +
+      `<path d="M0 245L75 205L135 225L210 182L280 220L350 190L400 220V300H0Z" fill="${near}"/>` +
+      `<path d="M145 115Q200 130 255 115L237 230Q200 248 163 230Z" fill="${far}"/>` +
+      `<path d="M181 121Q200 133 219 121L212 228Q200 237 188 228Z" fill="#EAF7F4"/>` +
+      `<ellipse cx="200" cy="254" rx="82" ry="20" fill="${a}"/>` +
+      `<path d="M130 254q35-10 70 0t70 0" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>`; break;
     case 'gunung': o = `<circle cx="${80 + r() * 240}" cy="90" r="28" fill="${sun}"/>` + ridge(190, far, 80) + ridge(245, near, 50); break;
     case 'danau': o = `<circle cx="${60 + r() * 100}" cy="80" r="26" fill="${sun}"/>` + ridge(150, far, 60) + `<rect y="175" width="400" height="125" fill="${near}"/>` +
       [0, 1, 2, 3, 4].map(i => `<rect x="${30 + r() * 220}" y="${190 + i * 20}" width="${60 + r() * 110}" height="3" fill="#fff" opacity=".4"/>`).join(''); break;
@@ -60,7 +68,7 @@ const pages = {
     $('#lead').innerHTML = `<a class="art" href="detail.html?id=way-kambas" aria-label="Baca Way Kambas">${scene(byId('way-kambas'))}<span class="stamp">Cerita sampul</span></a>
       <div class="cap"><h2>Bertemu gajah di hutan Way Kambas</h2><p>Satu pagi di kawasan konservasi tempat gajah sumatera masih dirawat dan dijaga.</p><a class="btn" href="detail.html?id=way-kambas">Baca ceritanya</a></div>`;
     $('#side').innerHTML = ['pahawang', 'seruit', 'anak-krakatau', 'kopi-robusta'].map(id => { const i = byId(id); return `<article><p class="kat">${i.kategori}</p><h3><a href="detail.html?id=${id}">${i.nama}</a></h3><p>${i.ringkas}</p></article>`; }).join('');
-    $('#wisata').innerHTML = ['tanjung-setia', 'kiluan', 'ranau'].map((id, n) => card(byId(id), n === 0)).join('');
+    $('#wisata').innerHTML = ['tanjung-setia', 'kiluan', 'ranau', 'putri-malu'].map((id, n) => card(byId(id), n === 0)).join('');
     $('#kuliner').innerHTML = ['seruit', 'gulai-taboh', 'keripik-pisang'].map(id => card(byId(id))).join('');
     $('#tdate').textContent = new Date().toLocaleDateString('id-ID', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
   },

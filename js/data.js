@@ -1,4 +1,4 @@
-﻿// Konten simulasi. Ganti/tambah isi sesuai riset kelompok. Isi "foto" dengan path gambar (mis. "img/pahawang.jpg") untuk memakai foto asli.
+// Konten simulasi. Ganti/tambah isi sesuai riset kelompok. Isi "foto" dengan path gambar (mis. "img/pahawang.jpg") untuk memakai foto asli.
 const WISATA = [
  {id:'way-kambas',foto:'https://commons.wikimedia.org/wiki/Special:FilePath/TN_Way_Kambas.jpg',nama:'Taman Nasional Way Kambas',daerah:'Lampung Timur',kategori:'Alam & Satwa',scene:'hutan',pal:['#BFE3C2','#F6E7A8','#FFF6C9','#2F6B3F','#173F27'],x:82,y:44,
   ringkas:'Hutan dataran rendah tempat gajah sumatera masih berjalan bebas.',
@@ -36,6 +36,12 @@ const WISATA = [
   kutip:'Tidak ada agenda di sini selain duduk dan menatap air.',
   fakta:{Daerah:'Lampung Barat','Cocok untuk':'Bersantai, fotografi','Waktu terbaik':'Pagi dan sore','Perlu dibawa':'Jaket'},
   tips:['Udara dingin di malam hari, bawa jaket.','Coba ikan danau di warung tepi air.','Jalan menuju lokasi berkelok, atur waktu istirahat.']}
+ {id:'putri-malu',foto:'',nama:'Air Terjun Putri Malu',daerah:'Way Kanan',kategori:'Air Terjun',scene:'air-terjun',pal:['#D9EEF0','#ECF2DB','#FFE9A5','#4E7D62','#31523C'],x:35,y:27,
+  ringkas:'Air terjun tinggi di Hutan Register 24, Kecamatan Banjit, Way Kanan.',
+  isi:['Air Terjun Putri Malu berada di Kampung Juku Batu, Kecamatan Banjit, Kabupaten Way Kanan. Suasana hutan dan perbukitan menjadi bagian dari perjalanan menuju air terjun.','Bentuk aliran airnya yang melengkung menjadi asal nama Putri Malu. Akses menuju lokasi melewati jalur perbukitan dan setapak, jadi cek kondisi serta arahan pengelola sebelum berangkat.'],
+  kutip:'Perjalanan menuju air terjun juga bagian dari jelajahnya.',
+  fakta:{Lokasi:'Kampung Juku Batu, Kecamatan Banjit, Way Kanan','Daya tarik':'Air terjun dan kawasan hutan','Tinggi':'Sekitar 60–80 meter','Catatan':'Perhatikan kondisi jalur dan arahan setempat'},
+  tips:['Gunakan alas kaki yang nyaman untuk jalur alam.','Berhati-hati di sekitar aliran air dan ikuti arahan setempat.','Jaga kebersihan kawasan hutan.']},
 ];
 const KULINER = [
  {id:'seruit',foto:'https://commons.wikimedia.org/wiki/Special:FilePath/SERUIT_Lampung.jpg',nama:'Seruit',daerah:'Seluruh Lampung',kategori:'Masakan utama',scene:'kuliner',pal:['#FFD28A','#F7A55B','#FFF1C9','#B7471F','#E9852F'],
