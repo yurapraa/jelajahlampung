@@ -387,6 +387,14 @@ textarea:focus {
 .mast {
   padding: 2.25rem 0 0;
 }
+.mast h1::before {
+  content: "JELAJAH • RASA • CERITA";
+  display: block;
+  margin-bottom: 0.8rem;
+  color: var(--coral);
+  font: 700 0.72rem/1 var(--body);
+  letter-spacing: 0.16em;
+}
 
 .mast h1 {
   font-size: clamp(2.8rem, 8vw, 5.6rem);
