@@ -464,7 +464,8 @@ textarea:focus {
 }
 
 .lead .art {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
+  max-height: 390px;
   border-radius: var(--r-xl);
 }
 
