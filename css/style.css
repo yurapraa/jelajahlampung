@@ -1449,3 +1449,16 @@ body[data-page="tentang"] .about-step a {
   font-weight: 700;
   text-decoration: none;
 }
+/* Tentang: lebarkan area cerita */
+body[data-page="tentang"] .about-content {
+  max-width: 1180px;
+}
+
+body[data-page="tentang"] .about-story {
+  width: 100%;
+  max-width: none;
+}
+
+body[data-page="tentang"] .about-story p {
+  max-width: none;
+}
