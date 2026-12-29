@@ -122,7 +122,7 @@ const pages = {
       if (!/^\S+@\S+\.\S+$/.test(f.email.value.trim())) er.email = 'Tulis alamat email yang valid, contoh: nama@email.com.';
       if (f.pesan.value.trim().length < 15) er.pesan = 'Ceritakan sedikit lebih panjang, minimal 15 karakter.';
       ['nama', 'email', 'pesan'].forEach(k => $('#e-' + k).textContent = er[k] || '');
-      if (Object.keys(er).length) return; f.reset(); toast('Terima kasih, usulanmu sudah kami catat.'); };
+      if (Object.keys(er).length) return; f.reset(); toast('Terima kasih! Formulir lolos validasi. Pengiriman usulan masih simulasi.'); };
   }
 };
 layout(); sync();
