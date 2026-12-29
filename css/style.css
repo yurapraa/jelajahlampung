@@ -1478,3 +1478,12 @@ body[data-page="tentang"] .about-form {
   width: 100%;
   max-width: 850px;
 }
+/* Tentang: hilangkan garis vertikal pada cerita */
+body[data-page="tentang"] .about-story {
+  border: 0;
+  border-left: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
