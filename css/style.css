@@ -1214,3 +1214,12 @@ footer a:hover {
     padding: 1rem 1rem 1.15rem;
   }
 }
+
+/* Beranda: kartu mengikuti isi agar ruang kosong tidak tampak seperti panel */
+body[data-page="home"] .stories {
+  align-items: start;
+}
+.story.big .art {
+  aspect-ratio: 16 / 9;
+  max-height: 360px;
+}
